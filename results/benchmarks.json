@@ -80,7 +80,7 @@
         "warmup_time": 0
     },
     "setup.bench_collision.CollisionPipelineSetup.time_construct": {
-        "code": "class CollisionPipelineSetup:\n    def time_construct(self, world_count, broad_phase):\n        self.pipeline = newton.CollisionPipeline(self.model, broad_phase=broad_phase)\n        wp.synchronize_device(self.model.device)\n\n    def setup(self, world_count, broad_phase):\n        world = newton.ModelBuilder()\n        for i in range(16):\n            body = world.add_body(xform=wp.transform((i * 0.4, 0.0, 0.5), wp.quat_identity()))\n            if i % 2:\n                world.add_shape_cylinder(body, radius=0.15, half_height=0.3)\n            else:\n                world.add_shape_box(body, hx=0.15, hy=0.15, hz=0.3)\n        builder = newton.ModelBuilder()\n        builder.replicate(world, world_count)\n        builder.add_ground_plane()\n        self.model = builder.finalize()\n        # Warm up without keeping the pipeline, so the timed call does not release it.\n        newton.CollisionPipeline(self.model, broad_phase=broad_phase)\n        gc.collect()\n        wp.synchronize_device(self.model.device)",
+        "code": "class CollisionPipelineSetup:\n    def time_construct(self, world_count, broad_phase):\n        self.pipeline = newton.CollisionPipeline(self.model, broad_phase=broad_phase)\n        wp.synchronize_device(self.model.device)\n\n    def setup(self, world_count, broad_phase):\n        world = newton.ModelBuilder()\n        for i in range(16):\n            body = world.add_body(xform=wp.transform((i * 0.4, 0.0, 0.5), wp.quat_identity()))\n            if i % 2:\n                world.add_shape_cylinder(body, radius=0.15, half_height=0.3)\n            else:\n                world.add_shape_box(body, hx=0.15, hy=0.15, hz=0.3)\n        builder = newton.ModelBuilder()\n        builder.add_ground_plane()\n        builder.replicate(world, world_count)\n        self.model = builder.finalize()\n        # Warm up without keeping the pipeline, so the timed call does not release it.\n        newton.CollisionPipeline(self.model, broad_phase=broad_phase)\n        gc.collect()\n        wp.synchronize_device(self.model.device)",
         "min_run_count": 2,
         "name": "setup.bench_collision.CollisionPipelineSetup.time_construct",
         "number": 1,
@@ -105,7 +105,7 @@
         "sample_time": 0.01,
         "type": "time",
         "unit": "seconds",
-        "version": "bab5baee7a9db4679b7e27d1713fd5465341ec6446e963bb0c35780b5d3005c1",
+        "version": "f626198e0aeae8aea03bbbddb589b6f28c92f27e49eedaaca33ff842a2383749",
         "warmup_time": -1
     },
     "setup.bench_model.FastInitializeModel.peakmem_initialize_model_cpu": {
@@ -125,7 +125,7 @@
                 "256"
             ]
         ],
-        "setup_cache_key": "setup.bench_model:306",
+        "setup_cache_key": "setup.bench_model:307",
         "type": "peakmemory",
         "unit": "bytes",
         "version": "889585d54e5e70fe61ed7e1e066b837180ea8bde16da86aa735ad894f10f63f4"
@@ -152,7 +152,7 @@
         "repeat": 3,
         "rounds": 1,
         "sample_time": 0.01,
-        "setup_cache_key": "setup.bench_model:306",
+        "setup_cache_key": "setup.bench_model:307",
         "type": "time",
         "unit": "seconds",
         "version": "2c5b54190ffe915edf4bedba6e1bda0783dd321f2141a56e52ace85061077198",
@@ -222,7 +222,7 @@
                 "'replicate'"
             ]
         ],
-        "setup_cache_key": "setup.bench_model:420",
+        "setup_cache_key": "setup.bench_model:421",
         "type": "peakmemory",
         "unit": "bytes",
         "version": "32cd0d49b0809c8cdd061d41caaf61b3ee7e98b4d8f154877c14f6ae15ff6eae"
@@ -244,7 +244,7 @@
         "repeat": 3,
         "rounds": 1,
         "sample_time": 0.01,
-        "setup_cache_key": "setup.bench_model:420",
+        "setup_cache_key": "setup.bench_model:421",
         "type": "time",
         "unit": "seconds",
         "version": "133b4b98a0a1cb2315560d73de2261d78f244cac33e38eacb05b758cb711f5c8",
@@ -562,7 +562,7 @@
         "timeout": 3600,
         "type": "time",
         "unit": "seconds",
-        "version": "1e73669369ec04826aa9cd4fe721675dc9957a788926e7884c1dcba4794736db",
+        "version": "2",
         "warmup_time": -1
     },
     "setup.bench_model.KpiInitializeModelSensorCamera.time_initialize_model": {
@@ -589,7 +589,7 @@
         "timeout": 3600,
         "type": "time",
         "unit": "seconds",
-        "version": "ccfde7a62727d9cb0c0d14ed2eeee4cee7f676f6b2f7182ab0335674fb1249ca",
+        "version": "2",
         "warmup_time": -1
     },
     "setup.bench_model.KpiInitializeModelTiledCamera.time_finalize_model": {
