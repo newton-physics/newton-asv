@@ -2786,6 +2786,52 @@
         "version": "3183de7262d1c00f6b09b529fc1fad7397d71550f1421ef736a5185f6dfa4e2c",
         "warmup_time": -1
     },
+    "simulation.bench_sensor_camera.FastSensorCamera.track_render_color_depth": {
+        "code": "class SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_render_color_depth(self, resolution: int, world_count: int, iterations: int) -> float:\n        return self.run(iterations)\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = SceneRig(SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend)\n        # Warm the refit and the render; run() times only those, so the motion needs no warmup.\n        self.rig.refit()\n        self.rig.render()\n        wp.synchronize()",
+        "name": "simulation.bench_sensor_camera.FastSensorCamera.track_render_color_depth",
+        "param_names": [
+            "resolution",
+            "world_count",
+            "iterations"
+        ],
+        "params": [
+            [
+                "64"
+            ],
+            [
+                "4096"
+            ],
+            [
+                "120"
+            ]
+        ],
+        "type": "track",
+        "unit": "ms/frame",
+        "version": "a755df98dc5ca30ed4a98098731653c095cc63b9e5f6e892d1caa11afed4f2e0"
+    },
+    "simulation.bench_sensor_camera.FastSensorCameraCloth.track_render_color_depth": {
+        "code": "class SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_render_color_depth(self, resolution: int, world_count: int, iterations: int) -> float:\n        return self.run(iterations)\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = SceneRig(SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend)\n        # Warm the refit and the render; run() times only those, so the motion needs no warmup.\n        self.rig.refit()\n        self.rig.render()\n        wp.synchronize()",
+        "name": "simulation.bench_sensor_camera.FastSensorCameraCloth.track_render_color_depth",
+        "param_names": [
+            "resolution",
+            "world_count",
+            "iterations"
+        ],
+        "params": [
+            [
+                "64"
+            ],
+            [
+                "4096"
+            ],
+            [
+                "120"
+            ]
+        ],
+        "type": "track",
+        "unit": "ms/frame",
+        "version": "a755df98dc5ca30ed4a98098731653c095cc63b9e5f6e892d1caa11afed4f2e0"
+    },
     "simulation.bench_sensor_camera.FastSensorCameraPixel.time_render_color_depth": {
         "code": "class _SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_render_color_depth(self, resolution: int, world_count: int, iterations: int):\n        for _ in range(iterations):\n            self.rig.render(color=True, depth=True)\n        wp.synchronize()\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = _SensorCameraSceneRig(\n            SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend\n        )\n        output_modes = ((True, True), (True, False), (False, True))\n        if os.environ.get(\"NEWTON_ASV_PR_GATE\") and self.pr_gate_output_modes is not None:\n            output_modes = self.pr_gate_output_modes\n        # Compile and warm each output combination selected by this ASV run.\n        for color, depth in output_modes:\n            self.rig.render(color=color, depth=depth)\n        wp.synchronize()",
         "min_run_count": 2,
@@ -2872,6 +2918,52 @@
         "unit": "seconds",
         "version": "c78d422c665e7052bdd9f5101afdca6a65b1f4043b337b776b2bd10105719b1a",
         "warmup_time": -1
+    },
+    "simulation.bench_sensor_camera.SensorCameraGaussians.track_render_color_depth": {
+        "code": "class SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_render_color_depth(self, resolution: int, world_count: int, iterations: int) -> float:\n        return self.run(iterations)\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = SceneRig(SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend)\n        # Warm the refit and the render; run() times only those, so the motion needs no warmup.\n        self.rig.refit()\n        self.rig.render()\n        wp.synchronize()",
+        "name": "simulation.bench_sensor_camera.SensorCameraGaussians.track_render_color_depth",
+        "param_names": [
+            "resolution",
+            "world_count",
+            "iterations"
+        ],
+        "params": [
+            [
+                "64"
+            ],
+            [
+                "4096"
+            ],
+            [
+                "120"
+            ]
+        ],
+        "type": "track",
+        "unit": "ms/frame",
+        "version": "a755df98dc5ca30ed4a98098731653c095cc63b9e5f6e892d1caa11afed4f2e0"
+    },
+    "simulation.bench_sensor_camera.SensorCameraParticles.track_render_color_depth": {
+        "code": "class SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_render_color_depth(self, resolution: int, world_count: int, iterations: int) -> float:\n        return self.run(iterations)\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = SceneRig(SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend)\n        # Warm the refit and the render; run() times only those, so the motion needs no warmup.\n        self.rig.refit()\n        self.rig.render()\n        wp.synchronize()",
+        "name": "simulation.bench_sensor_camera.SensorCameraParticles.track_render_color_depth",
+        "param_names": [
+            "resolution",
+            "world_count",
+            "iterations"
+        ],
+        "params": [
+            [
+                "64"
+            ],
+            [
+                "4096"
+            ],
+            [
+                "120"
+            ]
+        ],
+        "type": "track",
+        "unit": "ms/frame",
+        "version": "a755df98dc5ca30ed4a98098731653c095cc63b9e5f6e892d1caa11afed4f2e0"
     },
     "simulation.bench_sensor_camera.SensorCameraQuadruped.time_render_color_depth": {
         "code": "class _SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_render_color_depth(self, resolution: int, world_count: int, iterations: int):\n        for _ in range(iterations):\n            self.rig.render(color=True, depth=True)\n        wp.synchronize()\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = _SensorCameraSceneRig(\n            SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend\n        )\n        output_modes = ((True, True), (True, False), (False, True))\n        if os.environ.get(\"NEWTON_ASV_PR_GATE\") and self.pr_gate_output_modes is not None:\n            output_modes = self.pr_gate_output_modes\n        # Compile and warm each output combination selected by this ASV run.\n        for color, depth in output_modes:\n            self.rig.render(color=color, depth=depth)\n        wp.synchronize()",
@@ -2960,6 +3052,29 @@
         "version": "3183de7262d1c00f6b09b529fc1fad7397d71550f1421ef736a5185f6dfa4e2c",
         "warmup_time": -1
     },
+    "simulation.bench_sensor_camera.SensorCameraQuadruped.track_render_color_depth": {
+        "code": "class SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_render_color_depth(self, resolution: int, world_count: int, iterations: int) -> float:\n        return self.run(iterations)\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = SceneRig(SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend)\n        # Warm the refit and the render; run() times only those, so the motion needs no warmup.\n        self.rig.refit()\n        self.rig.render()\n        wp.synchronize()",
+        "name": "simulation.bench_sensor_camera.SensorCameraQuadruped.track_render_color_depth",
+        "param_names": [
+            "resolution",
+            "world_count",
+            "iterations"
+        ],
+        "params": [
+            [
+                "64"
+            ],
+            [
+                "4096"
+            ],
+            [
+                "120"
+            ]
+        ],
+        "type": "track",
+        "unit": "ms/frame",
+        "version": "a755df98dc5ca30ed4a98098731653c095cc63b9e5f6e892d1caa11afed4f2e0"
+    },
     "simulation.bench_sensor_camera.SensorCameraShapes256.time_render_color_depth": {
         "code": "class _SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_render_color_depth(self, resolution: int, world_count: int, iterations: int):\n        for _ in range(iterations):\n            self.rig.render(color=True, depth=True)\n        wp.synchronize()\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = _SensorCameraSceneRig(\n            SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend\n        )\n        output_modes = ((True, True), (True, False), (False, True))\n        if os.environ.get(\"NEWTON_ASV_PR_GATE\") and self.pr_gate_output_modes is not None:\n            output_modes = self.pr_gate_output_modes\n        # Compile and warm each output combination selected by this ASV run.\n        for color, depth in output_modes:\n            self.rig.render(color=color, depth=depth)\n        wp.synchronize()",
         "min_run_count": 2,
@@ -3046,6 +3161,29 @@
         "unit": "seconds",
         "version": "3183de7262d1c00f6b09b529fc1fad7397d71550f1421ef736a5185f6dfa4e2c",
         "warmup_time": -1
+    },
+    "simulation.bench_sensor_camera.SensorCameraShapes256.track_render_color_depth": {
+        "code": "class SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_render_color_depth(self, resolution: int, world_count: int, iterations: int) -> float:\n        return self.run(iterations)\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = SceneRig(SCENES[self.scene], world_count, resolution, self.render_order, backend=self.backend)\n        # Warm the refit and the render; run() times only those, so the motion needs no warmup.\n        self.rig.refit()\n        self.rig.render()\n        wp.synchronize()",
+        "name": "simulation.bench_sensor_camera.SensorCameraShapes256.track_render_color_depth",
+        "param_names": [
+            "resolution",
+            "world_count",
+            "iterations"
+        ],
+        "params": [
+            [
+                "64"
+            ],
+            [
+                "4096"
+            ],
+            [
+                "120"
+            ]
+        ],
+        "type": "track",
+        "unit": "ms/frame",
+        "version": "a755df98dc5ca30ed4a98098731653c095cc63b9e5f6e892d1caa11afed4f2e0"
     },
     "simulation.bench_sensor_tiled_camera.FastSensorTiledCamera.time_render_color_depth": {
         "code": "class _SceneBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_render_color_depth(self, resolution: int, world_count: int, iterations: int):\n        for _ in range(iterations):\n            self.rig.render(color=True, depth=True)\n        wp.synchronize()\n\n    def setup(self, resolution: int, world_count: int, iterations: int):\n        self.rig = _TiledCameraSceneRig(SCENES[self.scene], world_count, resolution, self.render_order)\n        output_modes = ((True, True), (True, False), (False, True))\n        if os.environ.get(\"NEWTON_ASV_PR_GATE\") and self.pr_gate_output_modes is not None:\n            output_modes = self.pr_gate_output_modes\n        # Compile and warm each output combination selected by this ASV run.\n        for color, depth in output_modes:\n            self.rig.render(color=color, depth=depth)\n        wp.synchronize()",
