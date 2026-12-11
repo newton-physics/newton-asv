@@ -1732,7 +1732,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "ms/frame",
@@ -1749,7 +1749,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "x",
@@ -1766,7 +1766,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "s",
@@ -1783,7 +1783,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "simulation-steps/frame",
@@ -1800,7 +1800,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "ms/world-step",
@@ -1817,7 +1817,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "world-steps/s",
@@ -1834,7 +1834,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "iterations",
@@ -1851,7 +1851,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "iterations",
@@ -1868,7 +1868,7 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:355",
+        "setup_cache_key": "simulation.bench_mujoco:357",
         "timeout": 900,
         "type": "track",
         "unit": "MiB",
@@ -1885,10 +1885,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "ms/frame",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_real_time_factor": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_real_time_factor(self, metrics, world_count):\n        return metrics[world_count].real_time_factor\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1901,10 +1901,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "x",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_sim_dt": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_dt(self, metrics, world_count):\n        return metrics[world_count].sim_dt\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1917,10 +1917,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "s",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_sim_substeps": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_substeps(self, metrics, world_count):\n        return metrics[world_count].sim_substeps\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1933,10 +1933,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "simulation-steps/frame",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_simulate": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulate(self, metrics, world_count):\n        return metrics[world_count].mean_world_step_time_ms\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1949,10 +1949,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "ms/world-step",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_simulation_steps_per_second": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulation_steps_per_second(self, metrics, world_count):\n        return metrics[world_count].world_steps_per_second\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1965,10 +1965,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "world-steps/s",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_solver_niter_max": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_max(self, metrics, world_count):\n        return metrics[world_count].solver_niter_max\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1981,10 +1981,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "iterations",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_solver_niter_mean": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_mean(self, metrics, world_count):\n        return metrics[world_count].solver_niter_mean\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -1997,10 +1997,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "iterations",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastCartpole.track_steady_state_gpu_memory": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_steady_state_gpu_memory(self, metrics, world_count):\n        return metrics[world_count].gpu_memory_mib\n\nclass FastCartpole:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2013,10 +2013,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:292",
+        "setup_cache_key": "simulation.bench_mujoco:294",
         "type": "track",
         "unit": "MiB",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_p95_step_time": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_p95_step_time(self, metrics, world_count):\n        return metrics[world_count].p95_frame_time_ms\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2029,11 +2029,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "ms/frame",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_real_time_factor": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_real_time_factor(self, metrics, world_count):\n        return metrics[world_count].real_time_factor\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2046,11 +2046,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "x",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_sim_dt": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_dt(self, metrics, world_count):\n        return metrics[world_count].sim_dt\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2063,11 +2063,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "s",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_sim_substeps": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_substeps(self, metrics, world_count):\n        return metrics[world_count].sim_substeps\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2080,11 +2080,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "simulation-steps/frame",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_simulate": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulate(self, metrics, world_count):\n        return metrics[world_count].mean_world_step_time_ms\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2097,11 +2097,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "ms/world-step",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_simulation_steps_per_second": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulation_steps_per_second(self, metrics, world_count):\n        return metrics[world_count].world_steps_per_second\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2114,11 +2114,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "world-steps/s",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_solver_niter_max": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_max(self, metrics, world_count):\n        return metrics[world_count].solver_niter_max\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2131,11 +2131,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "iterations",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_solver_niter_mean": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_mean(self, metrics, world_count):\n        return metrics[world_count].solver_niter_mean\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2148,11 +2148,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "iterations",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastG1.track_steady_state_gpu_memory": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_steady_state_gpu_memory(self, metrics, world_count):\n        return metrics[world_count].gpu_memory_mib\n\nclass FastG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2165,11 +2165,11 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:305",
+        "setup_cache_key": "simulation.bench_mujoco:307",
         "timeout": 900,
         "type": "track",
         "unit": "MiB",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_p95_step_time": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_p95_step_time(self, metrics, world_count):\n        return metrics[world_count].p95_frame_time_ms\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2182,10 +2182,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "ms/frame",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_real_time_factor": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_real_time_factor(self, metrics, world_count):\n        return metrics[world_count].real_time_factor\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2198,10 +2198,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "x",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_sim_dt": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_dt(self, metrics, world_count):\n        return metrics[world_count].sim_dt\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2214,10 +2214,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "s",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_sim_substeps": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_substeps(self, metrics, world_count):\n        return metrics[world_count].sim_substeps\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2230,10 +2230,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "simulation-steps/frame",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_simulate": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulate(self, metrics, world_count):\n        return metrics[world_count].mean_world_step_time_ms\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2246,10 +2246,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "ms/world-step",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_simulation_steps_per_second": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulation_steps_per_second(self, metrics, world_count):\n        return metrics[world_count].world_steps_per_second\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2262,10 +2262,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "world-steps/s",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_solver_niter_max": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_max(self, metrics, world_count):\n        return metrics[world_count].solver_niter_max\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2278,10 +2278,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "iterations",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_solver_niter_mean": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_mean(self, metrics, world_count):\n        return metrics[world_count].solver_niter_mean\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2294,10 +2294,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "iterations",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastHumanoid.track_steady_state_gpu_memory": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_steady_state_gpu_memory(self, metrics, world_count):\n        return metrics[world_count].gpu_memory_mib\n\nclass FastHumanoid:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2310,10 +2310,10 @@
                 "8192"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:326",
+        "setup_cache_key": "simulation.bench_mujoco:328",
         "type": "track",
         "unit": "MiB",
-        "version": "3"
+        "version": "4"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_p95_step_time": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_p95_step_time(self, metrics, world_count):\n        return metrics[world_count].p95_frame_time_ms\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2326,11 +2326,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "ms/frame",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_real_time_factor": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_real_time_factor(self, metrics, world_count):\n        return metrics[world_count].real_time_factor\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2343,11 +2343,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "x",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_sim_dt": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_dt(self, metrics, world_count):\n        return metrics[world_count].sim_dt\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2360,11 +2360,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "s",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_sim_substeps": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_sim_substeps(self, metrics, world_count):\n        return metrics[world_count].sim_substeps\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2377,11 +2377,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "simulation-steps/frame",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_simulate": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulate(self, metrics, world_count):\n        return metrics[world_count].mean_world_step_time_ms\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2394,11 +2394,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "ms/world-step",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_simulation_steps_per_second": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulation_steps_per_second(self, metrics, world_count):\n        return metrics[world_count].world_steps_per_second\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2411,11 +2411,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "world-steps/s",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_solver_niter_max": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_max(self, metrics, world_count):\n        return metrics[world_count].solver_niter_max\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2428,11 +2428,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "iterations",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_solver_niter_mean": {
         "code": "class _SimulationMetricTracksMuJoCo:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_solver_niter_mean(self, metrics, world_count):\n        return metrics[world_count].solver_niter_mean\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2445,11 +2445,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "iterations",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastKitchenG1.track_steady_state_gpu_memory": {
         "code": "class _SimulationMetricTracks:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_steady_state_gpu_memory(self, metrics, world_count):\n        return metrics[world_count].gpu_memory_mib\n\nclass FastKitchenG1:\n    def setup_cache(self):\n        return self._collect_metrics()",
@@ -2462,11 +2462,11 @@
                 "512"
             ]
         ],
-        "setup_cache_key": "simulation.bench_mujoco:374",
+        "setup_cache_key": "simulation.bench_mujoco:376",
         "timeout": 900,
         "type": "track",
         "unit": "MiB",
-        "version": "4"
+        "version": "5"
     },
     "simulation.bench_mujoco.FastNewtonOverheadG1.track_simulate": {
         "code": "class _NewtonOverheadBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulate(self, world_count):\n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        from newton.utils import EventTracer  # noqa: PLC0415\n    \n        fps, sim_substeps = _CONTROL_STEPS[self.robot]\n        trace = {}\n        with EventTracer(enabled=True) as tracer:\n            for _iter in range(self.samples):\n                example = Example(\n                    stage_path=None,\n                    robot=self.robot,\n                    randomize=self.random_init,\n                    headless=True,\n                    actuation=\"random\",\n                    world_count=world_count,\n                    use_cuda_graph=True,\n                    builder=self.builder[world_count],\n                    fps=fps,\n                    sim_substeps=sim_substeps,\n                )\n    \n                for _ in range(self.num_frames):\n                    example.step()\n                    trace = tracer.add_trace(trace, tracer.trace())\n    \n        step_time = trace[\"step\"][0]\n        step_trace = trace[\"step\"][1]\n        mujoco_warp_step_time = step_trace[\"_mujoco_warp_step\"][0]\n        overhead = 100.0 * (step_time - mujoco_warp_step_time) / step_time\n        return overhead\n\n    def setup(self, world_count):\n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        if not hasattr(self, \"builder\") or self.builder is None:\n            self.builder = {}\n        if world_count not in self.builder:\n            self.builder[world_count] = Example.create_model_builder(\n                self.robot, world_count, randomize=self.random_init, seed=123\n            )",
@@ -2482,7 +2482,7 @@
         "timeout": 900,
         "type": "track",
         "unit": "%",
-        "version": "a725350248498eed33ea500028127464ec989969ad554f61bba06a479bd97206"
+        "version": "1"
     },
     "simulation.bench_mujoco.FastNewtonOverheadHumanoid.track_simulate": {
         "code": "class _NewtonOverheadBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_simulate(self, world_count):\n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        from newton.utils import EventTracer  # noqa: PLC0415\n    \n        fps, sim_substeps = _CONTROL_STEPS[self.robot]\n        trace = {}\n        with EventTracer(enabled=True) as tracer:\n            for _iter in range(self.samples):\n                example = Example(\n                    stage_path=None,\n                    robot=self.robot,\n                    randomize=self.random_init,\n                    headless=True,\n                    actuation=\"random\",\n                    world_count=world_count,\n                    use_cuda_graph=True,\n                    builder=self.builder[world_count],\n                    fps=fps,\n                    sim_substeps=sim_substeps,\n                )\n    \n                for _ in range(self.num_frames):\n                    example.step()\n                    trace = tracer.add_trace(trace, tracer.trace())\n    \n        step_time = trace[\"step\"][0]\n        step_trace = trace[\"step\"][1]\n        mujoco_warp_step_time = step_trace[\"_mujoco_warp_step\"][0]\n        overhead = 100.0 * (step_time - mujoco_warp_step_time) / step_time\n        return overhead\n\n    def setup(self, world_count):\n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        if not hasattr(self, \"builder\") or self.builder is None:\n            self.builder = {}\n        if world_count not in self.builder:\n            self.builder[world_count] = Example.create_model_builder(\n                self.robot, world_count, randomize=self.random_init, seed=123\n            )",
@@ -2497,57 +2497,57 @@
         ],
         "type": "track",
         "unit": "%",
-        "version": "a725350248498eed33ea500028127464ec989969ad554f61bba06a479bd97206"
+        "version": "1"
     },
     "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_mean_step_ms": {
         "code": "class _RealtimePhysicsBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_mean_step_ms(self, durations) -> float:\n        return 1000.0 * self._mean(durations)\n\n    def setup_cache(self):\n        \"\"\"Measure the step durations [s] once; every metric derives from them.\"\"\"\n        if wp.get_cuda_device_count() == 0:\n            return None\n    \n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        with wp.ScopedDevice(\"cuda:0\"):\n            builder = Example.create_model_builder(self.robot, 1, randomize=True, seed=123)\n            example = Example(\n                stage_path=None,\n                robot=self.robot,\n                randomize=True,\n                headless=True,\n                actuation=\"None\",\n                use_cuda_graph=True,\n                builder=builder,\n                fps=self.physics_hz,\n                sim_substeps=1,\n                nconmax=self.nconmax,\n            )\n            if example.graph is None:\n                raise RuntimeError(\"Realtime benchmark requires CUDA graph capture\")\n            for _ in range(self.warmup_steps):\n                example.step()\n            durations = []\n            for _ in range(self.num_steps):\n                start = time.perf_counter()\n                example.step()\n                durations.append(time.perf_counter() - start)\n    \n            example.test_final()\n            data = example.solver.mjw_data\n            contact_count = int(data.nacon.numpy()[0])\n            if not 0 < contact_count <= data.naconmax:\n                raise RuntimeError(f\"Expected ground contacts within capacity {data.naconmax}, got {contact_count}\")\n        return durations",
         "name": "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_mean_step_ms",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "simulation.bench_mujoco:151",
+        "setup_cache_key": "simulation.bench_mujoco:152",
         "type": "track",
         "unit": "ms/step",
-        "version": "b93e12a50284250ae77dd94243e202db3e5cc96f69ffb235cad6e05088e00779"
+        "version": "1"
     },
     "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_p95_step_ms": {
         "code": "class _RealtimePhysicsBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_p95_step_ms(self, durations) -> float:\n        durations = sorted(durations)\n        p95_index = min(len(durations) - 1, int(math.ceil(0.95 * len(durations))) - 1)\n        return 1000.0 * durations[p95_index]\n\n    def setup_cache(self):\n        \"\"\"Measure the step durations [s] once; every metric derives from them.\"\"\"\n        if wp.get_cuda_device_count() == 0:\n            return None\n    \n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        with wp.ScopedDevice(\"cuda:0\"):\n            builder = Example.create_model_builder(self.robot, 1, randomize=True, seed=123)\n            example = Example(\n                stage_path=None,\n                robot=self.robot,\n                randomize=True,\n                headless=True,\n                actuation=\"None\",\n                use_cuda_graph=True,\n                builder=builder,\n                fps=self.physics_hz,\n                sim_substeps=1,\n                nconmax=self.nconmax,\n            )\n            if example.graph is None:\n                raise RuntimeError(\"Realtime benchmark requires CUDA graph capture\")\n            for _ in range(self.warmup_steps):\n                example.step()\n            durations = []\n            for _ in range(self.num_steps):\n                start = time.perf_counter()\n                example.step()\n                durations.append(time.perf_counter() - start)\n    \n            example.test_final()\n            data = example.solver.mjw_data\n            contact_count = int(data.nacon.numpy()[0])\n            if not 0 < contact_count <= data.naconmax:\n                raise RuntimeError(f\"Expected ground contacts within capacity {data.naconmax}, got {contact_count}\")\n        return durations",
         "name": "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_p95_step_ms",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "simulation.bench_mujoco:151",
+        "setup_cache_key": "simulation.bench_mujoco:152",
         "type": "track",
         "unit": "ms/step",
-        "version": "c941fcdf982174898f8a9f3b310a1ef5eaeb3e36c218e2c4dcbcdb879f662eae"
+        "version": "1"
     },
     "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_real_time_factor": {
         "code": "class _RealtimePhysicsBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_real_time_factor(self, durations) -> float:\n        return 1.0 / (self.physics_hz * self._mean(durations))\n\n    def setup_cache(self):\n        \"\"\"Measure the step durations [s] once; every metric derives from them.\"\"\"\n        if wp.get_cuda_device_count() == 0:\n            return None\n    \n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        with wp.ScopedDevice(\"cuda:0\"):\n            builder = Example.create_model_builder(self.robot, 1, randomize=True, seed=123)\n            example = Example(\n                stage_path=None,\n                robot=self.robot,\n                randomize=True,\n                headless=True,\n                actuation=\"None\",\n                use_cuda_graph=True,\n                builder=builder,\n                fps=self.physics_hz,\n                sim_substeps=1,\n                nconmax=self.nconmax,\n            )\n            if example.graph is None:\n                raise RuntimeError(\"Realtime benchmark requires CUDA graph capture\")\n            for _ in range(self.warmup_steps):\n                example.step()\n            durations = []\n            for _ in range(self.num_steps):\n                start = time.perf_counter()\n                example.step()\n                durations.append(time.perf_counter() - start)\n    \n            example.test_final()\n            data = example.solver.mjw_data\n            contact_count = int(data.nacon.numpy()[0])\n            if not 0 < contact_count <= data.naconmax:\n                raise RuntimeError(f\"Expected ground contacts within capacity {data.naconmax}, got {contact_count}\")\n        return durations",
         "name": "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_real_time_factor",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "simulation.bench_mujoco:151",
+        "setup_cache_key": "simulation.bench_mujoco:152",
         "type": "track",
         "unit": "x",
-        "version": "7f6e5f0809d144875c82dde0d772ad5aa3d265c53de3619ff33655edd833ebdf"
+        "version": "1"
     },
     "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_step_rate_hz": {
         "code": "class _RealtimePhysicsBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_step_rate_hz(self, durations) -> float:\n        return 1.0 / self._mean(durations)\n\n    def setup_cache(self):\n        \"\"\"Measure the step durations [s] once; every metric derives from them.\"\"\"\n        if wp.get_cuda_device_count() == 0:\n            return None\n    \n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        with wp.ScopedDevice(\"cuda:0\"):\n            builder = Example.create_model_builder(self.robot, 1, randomize=True, seed=123)\n            example = Example(\n                stage_path=None,\n                robot=self.robot,\n                randomize=True,\n                headless=True,\n                actuation=\"None\",\n                use_cuda_graph=True,\n                builder=builder,\n                fps=self.physics_hz,\n                sim_substeps=1,\n                nconmax=self.nconmax,\n            )\n            if example.graph is None:\n                raise RuntimeError(\"Realtime benchmark requires CUDA graph capture\")\n            for _ in range(self.warmup_steps):\n                example.step()\n            durations = []\n            for _ in range(self.num_steps):\n                start = time.perf_counter()\n                example.step()\n                durations.append(time.perf_counter() - start)\n    \n            example.test_final()\n            data = example.solver.mjw_data\n            contact_count = int(data.nacon.numpy()[0])\n            if not 0 < contact_count <= data.naconmax:\n                raise RuntimeError(f\"Expected ground contacts within capacity {data.naconmax}, got {contact_count}\")\n        return durations",
         "name": "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_step_rate_hz",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "simulation.bench_mujoco:151",
+        "setup_cache_key": "simulation.bench_mujoco:152",
         "type": "track",
         "unit": "Hz",
-        "version": "9a0b625970c8b419235143948491f0e694ea57c772b24b7649380e2c857d5049"
+        "version": "1"
     },
     "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_step_time_cv_pct": {
         "code": "class _RealtimePhysicsBenchmark:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_step_time_cv_pct(self, durations) -> float:\n        mean = self._mean(durations)\n        variance = sum((duration - mean) ** 2 for duration in durations) / len(durations)\n        return 100.0 * math.sqrt(variance) / mean\n\n    def setup_cache(self):\n        \"\"\"Measure the step durations [s] once; every metric derives from them.\"\"\"\n        if wp.get_cuda_device_count() == 0:\n            return None\n    \n        from benchmark_mujoco import Example  # noqa: PLC0415\n    \n        with wp.ScopedDevice(\"cuda:0\"):\n            builder = Example.create_model_builder(self.robot, 1, randomize=True, seed=123)\n            example = Example(\n                stage_path=None,\n                robot=self.robot,\n                randomize=True,\n                headless=True,\n                actuation=\"None\",\n                use_cuda_graph=True,\n                builder=builder,\n                fps=self.physics_hz,\n                sim_substeps=1,\n                nconmax=self.nconmax,\n            )\n            if example.graph is None:\n                raise RuntimeError(\"Realtime benchmark requires CUDA graph capture\")\n            for _ in range(self.warmup_steps):\n                example.step()\n            durations = []\n            for _ in range(self.num_steps):\n                start = time.perf_counter()\n                example.step()\n                durations.append(time.perf_counter() - start)\n    \n            example.test_final()\n            data = example.solver.mjw_data\n            contact_count = int(data.nacon.numpy()[0])\n            if not 0 < contact_count <= data.naconmax:\n                raise RuntimeError(f\"Expected ground contacts within capacity {data.naconmax}, got {contact_count}\")\n        return durations",
         "name": "simulation.bench_mujoco.RealtimeHumanoidPhysics.track_step_time_cv_pct",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "simulation.bench_mujoco:151",
+        "setup_cache_key": "simulation.bench_mujoco:152",
         "type": "track",
         "unit": "%",
-        "version": "116d66fefbd6fd7d6f4497442a9dd115d20949a07ab926cf0dc408e68a3eee52"
+        "version": "1"
     },
     "simulation.bench_quadruped_xpbd.FastExampleQuadrupedXPBD.time_simulate": {
         "code": "class FastExampleQuadrupedXPBD:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_simulate(self):\n        for _ in range(self.num_frames):\n            self.example.step()\n        wp.synchronize_device()\n\n    def setup(self):\n        self.num_frames = 1000\n        self.example = _create_example(self.num_frames, world_count=200)\n        # Keep one-time device work out of the samples.\n        self.example.step()\n        wp.synchronize_device()",
