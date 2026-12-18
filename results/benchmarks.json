@@ -1176,7 +1176,7 @@
         "warmup_time": -1
     },
     "simulation.bench_contacts.ComplexContactCollision.time_collide": {
-        "code": "class ComplexContactCollision:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_collide(self, case):\n        for _ in range(self.launch_count):\n            wp.capture_launch(self.graph)\n        wp.synchronize_device()\n\n    def setup(self, case):\n        device = wp.get_device()\n        if not device.is_cuda or not wp.is_mempool_enabled(device):\n            raise SkipNotImplemented\n    \n        self.launch_count = 20\n        world_count = 64\n        if case == \"mesh_convex\":\n            self.model, max_triangle_pairs = _build_mesh_convex_scene(world_count, resolution=24)\n            pipeline_kwargs = {\n                \"broad_phase\": \"explicit\",\n                \"max_triangle_pairs\": max_triangle_pairs,\n                \"rigid_contact_max\": 1024 * world_count,\n            }\n        elif case == \"mesh_sdf\":\n            self.model = _build_mesh_sdf_scene(world_count, device)\n            pipeline_kwargs = {\n                \"broad_phase\": \"explicit\",\n                \"rigid_contact_max\": 256 * world_count,\n            }\n        else:\n            raise ValueError(f\"Unsupported complex-contact benchmark case: {case}\")\n    \n        self.state = self.model.state()\n        newton.eval_fk(self.model, self.model.joint_q, self.model.joint_qd, self.state)\n        self.collision_pipeline = newton.CollisionPipeline(\n            self.model,\n            deterministic=wp.DeterministicMode.RUN_TO_RUN,\n            verify_buffers=False,\n            **pipeline_kwargs,\n        )\n        self.contacts = self.collision_pipeline.contacts()\n        if case == \"mesh_convex\" and not self.collision_pipeline.narrow_phase.convex_support_acceleration:\n            raise RuntimeError(\"mesh-convex benchmark did not enable convex support acceleration\")\n    \n        for _ in range(3):\n            self.collision_pipeline.collide(self.state, self.contacts)\n        wp.synchronize_device()\n    \n        if case == \"mesh_convex\":\n            pair_count = int(self.collision_pipeline.narrow_phase.shape_pairs_mesh_count.numpy()[0])\n        else:\n            pair_count = int(self.collision_pipeline.narrow_phase.shape_pairs_mesh_mesh_count.numpy()[0])\n        if pair_count == 0 or int(self.contacts.rigid_contact_count.numpy()[0]) == 0:\n            raise RuntimeError(f\"complex-contact benchmark did not produce {case} contacts\")\n    \n        with wp.ScopedCapture(device=device) as capture:\n            self.collision_pipeline.collide(self.state, self.contacts)\n        self.graph = capture.graph\n        # Keep one-time device work out of the samples.\n        wp.capture_launch(self.graph)\n        wp.synchronize_device()",
+        "code": "class ComplexContactCollision:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_collide(self, case):\n        for _ in range(self.launch_count):\n            wp.capture_launch(self.graph)\n        wp.synchronize_device()\n\n    def setup(self, case):\n        device = wp.get_device()\n        if not device.is_cuda or not wp.is_mempool_enabled(device):\n            raise SkipNotImplemented\n    \n        self.launch_count = 20\n        world_count = 64\n        if case == \"mesh_convex\":\n            self.model, max_triangle_pairs = _build_mesh_convex_scene(world_count, resolution=24)\n            pipeline_kwargs = {\n                \"broad_phase\": \"explicit\",\n                \"max_triangle_pairs\": max_triangle_pairs,\n                \"rigid_contact_max\": 1024 * world_count,\n            }\n        elif case == \"mesh_sdf\":\n            self.model = _build_mesh_sdf_scene(world_count, device)\n            pipeline_kwargs = {\n                \"broad_phase\": \"explicit\",\n                \"rigid_contact_max\": 256 * world_count,\n            }\n        else:\n            world_count = {\"mesh_sparse\": 16384, \"mesh_flyby\": 1024, \"parallel_cylinders\": 100}[case]\n            self.model = _build_contact_pair_scene(case, world_count)\n            pipeline_kwargs = {\"broad_phase\": \"explicit\", \"rigid_contact_max\": 16 * world_count}\n            if case == \"mesh_sparse\":\n                pipeline_kwargs[\"max_triangle_pairs\"] = 32 * world_count\n            elif case == \"mesh_flyby\":\n                pipeline_kwargs[\"speculative_contact_gap_max\"] = 0.5\n    \n        self.state = self.model.state()\n        newton.eval_fk(self.model, self.model.joint_q, self.model.joint_qd, self.state)\n        self.collision_pipeline = newton.CollisionPipeline(\n            self.model,\n            deterministic=wp.DeterministicMode.RUN_TO_RUN,\n            verify_buffers=False,\n            **pipeline_kwargs,\n        )\n        self.contacts = self.collision_pipeline.contacts()\n        if case == \"mesh_convex\" and not self.collision_pipeline.narrow_phase.convex_support_acceleration:\n            raise RuntimeError(\"mesh-convex benchmark did not enable convex support acceleration\")\n    \n        collide_kwargs = {}\n        if case == \"mesh_flyby\":\n            self.state.body_qd.fill_(wp.spatial_vector(10.0, 0.0, 0.0, 0.0, 0.0, 0.0))\n            collide_kwargs[\"dt\"] = 0.03\n        for _ in range(3):\n            self.collision_pipeline.collide(self.state, self.contacts, **collide_kwargs)\n    \n        if case in (\"mesh_convex\", \"mesh_sparse\"):\n            pair_count = int(self.collision_pipeline.narrow_phase.shape_pairs_mesh_count.numpy()[0])\n        elif case == \"mesh_sdf\":\n            pair_count = int(self.collision_pipeline.narrow_phase.shape_pairs_mesh_mesh_count.numpy()[0])\n        else:\n            pair_count = int(self.collision_pipeline.broad_phase_pair_count.numpy()[0])\n        has_contacts = int(self.contacts.rigid_contact_count.numpy()[0]) > 0\n        if pair_count == 0 or has_contacts != (case != \"mesh_flyby\"):\n            raise RuntimeError(f\"Unexpected pair or contact count for {case}\")\n    \n        with wp.ScopedCapture(device=device) as capture:\n            self.collision_pipeline.collide(self.state, self.contacts, **collide_kwargs)\n        self.graph = capture.graph\n        # Keep one-time device work out of the samples.\n        wp.capture_launch(self.graph)\n        wp.synchronize_device()",
         "min_run_count": 2,
         "name": "simulation.bench_contacts.ComplexContactCollision.time_collide",
         "number": 1,
@@ -1186,7 +1186,10 @@
         "params": [
             [
                 "'mesh_convex'",
-                "'mesh_sdf'"
+                "'mesh_sdf'",
+                "'mesh_sparse'",
+                "'mesh_flyby'",
+                "'parallel_cylinders'"
             ]
         ],
         "repeat": 5,
@@ -1194,7 +1197,7 @@
         "sample_time": 0.01,
         "type": "time",
         "unit": "seconds",
-        "version": "9976418c228dd5a406e9d84322173c5f4e5bc461633c0ed07343b36b68c67d04",
+        "version": "9f1f4f3c3c2ca6c178dcc1183c9f4b6d9861359c1ae9b7300cce437d1a54d24e",
         "warmup_time": -1
     },
     "simulation.bench_contacts.FastConvexCollision.time_collide": {
@@ -1220,12 +1223,15 @@
                 "('mixed_plane', 64)",
                 "('penetrating_hulls', 8)",
                 "('penetrating_large_hulls', 8)",
+                "('penetrating_large_hulls', 32)",
+                "('penetrating_large_hulls', 512)",
                 "('large_hulls', 8)"
             ]
         ],
         "repeat": 5,
         "rounds": 2,
         "sample_time": 0.01,
+        "timeout": 1200,
         "type": "time",
         "unit": "seconds",
         "version": "23c1f547a2c5a50a5ff500d979fe95dcedabfc4efe6373072c087410eae5306c",
@@ -1241,7 +1247,7 @@
         "repeat": 5,
         "rounds": 2,
         "sample_time": 0.01,
-        "setup_cache_key": "simulation.bench_contacts:469",
+        "setup_cache_key": "simulation.bench_contacts:473",
         "type": "time",
         "unit": "seconds",
         "version": "86cb1927c23426c201495d65d811cd9c42f71b4840851c9ede846753f745b3dd",
@@ -1257,7 +1263,7 @@
         "repeat": 2,
         "rounds": 2,
         "sample_time": 0.01,
-        "setup_cache_key": "simulation.bench_contacts:420",
+        "setup_cache_key": "simulation.bench_contacts:424",
         "type": "time",
         "unit": "seconds",
         "version": "2f8c0eb5ff1149c988a24b93c0e4651aaf29fba7df51ad77aad867ed8b97a6c8",
@@ -1288,7 +1294,7 @@
         "repeat": 5,
         "rounds": 2,
         "sample_time": 0.01,
-        "setup_cache_key": "simulation.bench_contacts:469",
+        "setup_cache_key": "simulation.bench_contacts:473",
         "type": "time",
         "unit": "seconds",
         "version": "86cb1927c23426c201495d65d811cd9c42f71b4840851c9ede846753f745b3dd",
@@ -1304,7 +1310,7 @@
         "repeat": 2,
         "rounds": 2,
         "sample_time": 0.01,
-        "setup_cache_key": "simulation.bench_contacts:381",
+        "setup_cache_key": "simulation.bench_contacts:385",
         "type": "time",
         "unit": "seconds",
         "version": "a286c0e8f92302517df3f77c08a11358ec871b4edd31e29fb4972a3425140dde",
