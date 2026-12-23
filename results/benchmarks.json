@@ -3693,6 +3693,30 @@
         "version": "4ef6f8207296221ae8efd404ddc4d6f17baecc740f662203086676539db22aa6",
         "warmup_time": -1
     },
+    "simulation.bench_steel.SteelContactPlatforms.time_solve": {
+        "code": "class SteelContactPlatforms:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_solve(self, order):\n        wp.capture_launch(self.graph)\n        wp.synchronize_device(self.solver.model.device)\n\n    def setup(self, order):\n        import newton  # noqa: PLC0415\n        from newton.tests.steel._fixtures import split_platforms  # noqa: PLC0415\n    \n        _require_cuda_graphs()\n        m = split_platforms(0.199)\n        m.rigid_contact_max = 32768\n        pipe = newton.CollisionPipeline(m, broad_phase=\"sap\", rigid_contact_max=m.rigid_contact_max)\n        self.a, self.z, self.contacts = m.state(), m.state(), pipe.contacts()\n        pipe.collide(self.a, self.contacts)\n        self.solver = newton.solvers.SolverSteel(\n            m,\n            solve_mode=\"colored\",\n            articulated_contact_response=\"propagation\",\n            propagation_constraint_max=131072,\n            propagation_grouped_pairs=True,\n            articulation_constraint_max=32,\n            propagation_color_order=order,\n            deterministic=wp.DeterministicMode.NOT_GUARANTEED,\n            iterations=12,\n            friction_anchor_beta=0.0,\n        )\n        self.solver.step(self.a, self.z, None, self.contacts, 1.0 / 120)\n        with wp.ScopedCapture(device=m.device) as capture:\n            self.solver.step(self.a, self.z, None, self.contacts, 1.0 / 120)\n        self.graph = capture.graph\n        wp.capture_launch(self.graph)\n        self.solver.check_constraint_capacity()\n        tail = self.solver._split_tail\n        grid = self.solver._grid_coloring\n        compact = self.solver._compact_color_limit is not None\n        if (\n            grid is None\n            or not grid.group_pairs\n            or compact == (order == \"contact\")\n            or (tail is not None) != (order == \"split\")\n        ):\n            raise RuntimeError(\"Expected grouped contact schedule was not selected\")\n        if tail is not None and not np.all(tail.degree.numpy()[::17] == 7):\n            raise RuntimeError(\"Expected seven split pairs per platform\")\n        if not np.all(self.z.body_qd.numpy()[::17, 2] < 0.0):\n            raise RuntimeError(\"Missing downward platform response\")",
+        "min_run_count": 2,
+        "name": "simulation.bench_steel.SteelContactPlatforms.time_solve",
+        "number": 0,
+        "param_names": [
+            "order"
+        ],
+        "params": [
+            [
+                "'contact'",
+                "'compact'",
+                "'split'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 600,
+        "type": "time",
+        "unit": "seconds",
+        "version": "93ee5a38023114a96d936b8b3ff37d3cd6d3d23970ba0e28321004703562d2de",
+        "warmup_time": -1
+    },
     "simulation.bench_steel.SteelContactTorsionPreparation.time_prepare": {
         "code": "class SteelContactTorsionPreparation:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_prepare(self, contacts, patches):\n        wp.capture_launch(self.graph)\n        self._preparer.validate()\n\n    def setup(self, contacts, patches):\n        _require_cuda_graphs()\n        if getattr(self, \"_key\", None) != (contacts, patches):\n            from newton._src.solvers.steel.contact_torsion_device import DeviceTorsionPreparation  # noqa: PLC0415\n            from newton.tests.steel._fixtures import synthetic_fixture  # noqa: PLC0415\n    \n            solver, *self._inputs = synthetic_fixture(worlds=1, witnesses=contacts, patches=patches, device=\"cuda:0\")\n            names = (\n                \"_constraint_count\",\n                \"_slot_counter\",\n                \"_row_type\",\n                \"_row_parent\",\n                \"_row_mu\",\n                \"_phi\",\n                \"_target_velocity\",\n                \"_row_rebound_velocity\",\n                \"_contact_torsion_group\",\n            )\n            targets = [getattr(solver, name) for name in names] + list(solver._J_by_size.values())\n            self._saved = [(target, wp.clone(target)) for target in targets]\n            self._preparer = DeviceTorsionPreparation(solver, deferred_errors=True)\n            self._restore()\n            self._preparer.prepare(*self._inputs)\n            self._expected = [target.numpy() for target, _ in self._saved]\n            self._restore()\n            with wp.ScopedCapture(device=\"cuda:0\") as capture:\n                self._preparer.prepare(*self._inputs)\n            self.graph = capture.graph\n            wp.capture_launch(self.graph)\n            self._key = (contacts, patches)\n        self._restore()\n        wp.synchronize_device(\"cuda:0\")",
         "min_run_count": 2,
@@ -3800,6 +3824,61 @@
         "unit": "seconds",
         "version": "067aca56710a7b9ea7d31d353e02d5fe02190cbfb2c47f60f07f438fb8da38b2",
         "warmup_time": 0
+    },
+    "simulation.bench_steel.SteelLargeWorld.time_simulate": {
+        "code": "class SteelLargeWorld:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def time_simulate(self, bodies, layers, broad_phase):\n        for _ in range(10):\n            wp.capture_launch(self.graph)\n        wp.synchronize_device(self.solver.model.device)\n\n    def setup(self, bodies, layers, broad_phase):\n        import newton  # noqa: PLC0415\n    \n        _require_cuda_graphs()\n        if getattr(self, \"_key\", None) == (bodies, layers, broad_phase):\n            return\n        builder = newton.ModelBuilder()\n        anchor = wp.transform(wp.vec3(-1.0, 0.0, 1.0), wp.quat_identity())\n        link = builder.add_link(xform=anchor)\n        builder.add_shape_box(link, hx=0.1, hy=0.1, hz=0.1)\n        joint = builder.add_joint_revolute(-1, link, parent_xform=anchor, target_ke=50.0, target_kd=2.0)\n        builder.add_articulation([joint])\n        for i in range(bodies):\n            center = wp.vec3(0.6 * (i % 128), 0.6 * (i // (128 * layers)), 0.1 + 0.2 * ((i // 128) % layers))\n            builder.add_shape_sphere(builder.add_body(xform=wp.transform(center, wp.quat_identity())), radius=0.1)\n        builder.add_ground_plane()\n        m = builder.finalize(device=\"cuda:0\")\n        m.rigid_contact_max = 2 * bodies\n        self.solver = newton.solvers.SolverSteel(\n            m,\n            contact_hertz=80.0,\n            friction_anchor_beta=0.0,\n            iterations=12,\n            velocity_iterations=0,\n            solve_mode=\"colored\",\n            articulated_contact_response=\"propagation\",\n            articulation_constraint_max=32,\n            propagation_constraint_max=12 * bodies,\n        )\n        self.pipeline = newton.CollisionPipeline(\n            m,\n            broad_phase=broad_phase,\n            shape_pairs_max=4 * bodies,\n            contact_matching=\"latest\",\n            rigid_contact_max=2 * bodies,\n        )\n        self.contacts = self.pipeline.contacts()\n        self.control = m.control()\n        self.states = m.state(), m.state()\n        self._step_pair()\n        with wp.ScopedCapture(device=m.device) as capture:\n            self._step_pair()\n        self.graph = capture.graph\n        wp.capture_launch(self.graph)\n        wp.synchronize_device(m.device)\n        self._key = bodies, layers, broad_phase",
+        "min_run_count": 2,
+        "name": "simulation.bench_steel.SteelLargeWorld.time_simulate",
+        "number": 1,
+        "param_names": [
+            "bodies",
+            "layers",
+            "broad_phase"
+        ],
+        "params": [
+            [
+                "4096",
+                "8192"
+            ],
+            [
+                "1",
+                "4"
+            ],
+            [
+                "'sap'",
+                "'tree'"
+            ]
+        ],
+        "repeat": 7,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 600,
+        "type": "time",
+        "unit": "seconds",
+        "version": "0038425307263f71e75f208acaaae6c18de6a9fcc11b72b5909d9943722d569b",
+        "warmup_time": 0
+    },
+    "simulation.bench_steel.SteelPlankTower.track_max_plank_drift": {
+        "code": "class SteelPlankTower:\n    @skip_benchmark_if(wp.get_cuda_device_count() == 0)\n    def track_max_plank_drift(self, contact_matching, temporal_iterations):\n        import newton  # noqa: PLC0415\n    \n        _require_cuda_graphs()\n        builder = newton.ModelBuilder()\n        builder.add_ground_plane()\n        cfg = builder.ShapeConfig(density=1000.0, gap=0.002)\n        # Four 30 x 2 x 6 cm planks meet end to side. Rotate alternate layers by 45 degrees.\n        for layer in range(40):\n            for side in range(4):\n                yaw = (layer % 2) * math.pi / 4 + side * math.pi / 2\n                x = -0.01 * math.cos(yaw) + 0.15 * math.sin(yaw)\n                y = -0.01 * math.sin(yaw) - 0.15 * math.cos(yaw)\n                rotation = wp.quat_from_axis_angle(wp.vec3(0.0, 0.0, 1.0), yaw)\n                plank = builder.add_body(xform=wp.transform(wp.vec3(x, y, 0.03 + layer * 0.06), rotation))\n                builder.add_shape_box(plank, hx=0.15, hy=0.01, hz=0.03, cfg=cfg)\n        model = builder.finalize(device=\"cuda:0\")\n        pipeline = newton.CollisionPipeline(\n            model, broad_phase=\"sap\", contact_matching=contact_matching, shape_pairs_max=20000, rigid_contact_max=20000\n        )\n        solver = newton.solvers.SolverSteel(\n            model,\n            substeps=6,\n            update_mass_matrix_interval=6,\n            iterations=8,\n            velocity_iterations=1,\n            solve_mode=\"colored\",\n            articulated_contact_response=\"propagation\",\n            contact_hertz=240.0,\n            temporal_iterations=temporal_iterations,\n            contact_warmstart=True,\n            propagation_constraint_max=60000,\n        )\n        contacts = pipeline.contacts()\n        a, b = model.state(), model.state()\n        control = model.control()\n        initial = a.body_q.numpy()[:, :2].copy()\n        with wp.ScopedCapture(device=model.device) as capture:\n            for source, dest in ((a, b), (b, a)):\n                pipeline.collide(source, contacts, dt=1.0 / 120.0)\n                solver.step(source, dest, control, contacts, 1.0 / 120.0)\n    \n        # Sample the worst plank every second for ten seconds, including any recovered drift.\n        worst = 0.0\n        for _ in range(10):\n            for _ in range(60):\n                wp.capture_launch(capture.graph)\n            solver.check_constraint_capacity()\n            poses = a.body_q.numpy()\n            if not np.isfinite(poses).all() or contacts.rigid_contact_count.numpy()[0] >= contacts.rigid_contact_max:\n                raise RuntimeError(\"Invalid tower state or exhausted contact capacity\")\n            worst = max(worst, float(np.linalg.norm(poses[:, :2] - initial, axis=1).max()))\n        return 1000.0 * worst",
+        "name": "simulation.bench_steel.SteelPlankTower.track_max_plank_drift",
+        "param_names": [
+            "contact_matching",
+            "temporal_iterations"
+        ],
+        "params": [
+            [
+                "'sticky'",
+                "'latest'"
+            ],
+            [
+                "False",
+                "True"
+            ]
+        ],
+        "timeout": 600,
+        "type": "track",
+        "unit": "mm",
+        "version": "1387faed530237727f5db31f43e3e3319234011a8705dd592cb9e404d5064290"
     },
     "simulation.bench_teleop_mujoco.FastTeleopMuJoCo.time_teleop_loop": {
         "code": "class _TeleopMuJoCoBenchmark:\n    def time_teleop_loop(self, mode: str) -> None:\n        self._step_frames(self.num_frames)\n\n    def setup(self, mode: str) -> None:\n        self.mode = _TELEOP_MODES[mode]\n        _skip_unavailable_mode(self.mode)\n        with wp.ScopedDevice(self.mode.device):\n            self.loop = _TeleopLoop(self.mode, self.num_frames)\n    \n        self._step_frames(self.warmup_frames)\n        self.loop.clear_metrics()",
